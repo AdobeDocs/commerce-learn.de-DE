@@ -4,9 +4,9 @@ user-guide-description: Erfahren Sie in Videos und Tutorials mehr über Adobe Co
 breadcrumb-title: Videos und Tutorials
 auto-video-transcripts: true
 author: Russell A.
-source-git-commit: 72e671ee84a7e1d4b7fef63a2a26c2706d5b3398
+source-git-commit: ad78f02569334535328e461058865f03022879aa
 workflow-type: tm+mt
-source-wordcount: '1137'
+source-wordcount: '1145'
 ht-degree: 2%
 ---
 
@@ -45,6 +45,7 @@ ht-degree: 2%
 + Adobe Commerce Optimizer {#adobe-commerce-optimizer}
   + [Überblick](../adobe-commerce-optimizer/overview.md)
   + [Erstellen der ersten Instanz von Adobe Commerce Optimizer](../adobe-commerce-optimizer/create-first-instance.md)
+  + [Commerce Optimizer mit einem Commerce PaaS-Backend: Übersicht](../adobe-commerce-optimizer/setup-a-new-aco-instance-with-commerce-paas-as-the-backend-overview.md)
   + [Verwalten von Adobe Commerce Optimizer-Instanzen](../adobe-commerce-optimizer/managing-instances.md)
   + [Aufnehmen von Beispieldaten](../adobe-commerce-optimizer/ingest-sample-data.md)
   + [Erste Abfrage mit GraphQL](../adobe-commerce-optimizer/first-query.md)
@@ -203,7 +204,7 @@ ht-degree: 2%
     + [Installieren von App Builder-Apps über Adobe Exchange](../app-builder/foundations/install-app-builder-app.md)
   + Erstellen des ersten Programms {#first-app}
     + [Überblick](../app-builder/first-app/overview.md)
-    + [Generieren und Konfigurieren der .env-Datei](../app-builder/first-app/env-file.md)
+    + [Erzeugen und Konfigurieren der .env-Datei](../app-builder/first-app/env-file.md)
     + [Beschreibung und Verwendung der Datei app.config.yaml](../app-builder/first-app/app-config-yaml-file.md)
     + [Informationen zum Aktionsordner](../app-builder/first-app/actions-folder.md)
     + [Informationen zum Testordner](../app-builder/first-app/test-folder.md)
