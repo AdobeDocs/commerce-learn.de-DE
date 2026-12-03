@@ -4,9 +4,9 @@ user-guide-description: Erfahren Sie in Videos und Tutorials mehr über Adobe Co
 breadcrumb-title: Videos und Tutorials
 auto-video-transcripts: true
 author: Russell A.
-source-git-commit: 72e671ee84a7e1d4b7fef63a2a26c2706d5b3398
+source-git-commit: ad78f02569334535328e461058865f03022879aa
 workflow-type: tm+mt
-source-wordcount: '1137'
+source-wordcount: '1145'
 ht-degree: 2%
 ---
 
@@ -45,6 +45,7 @@ ht-degree: 2%
 + Adobe Commerce Optimizer {#adobe-commerce-optimizer}
   + [Überblick](../adobe-commerce-optimizer/overview.md)
   + [Erstellen der ersten Instanz von Adobe Commerce Optimizer](../adobe-commerce-optimizer/create-first-instance.md)
+  + [Commerce Optimizer mit einem Commerce PaaS-Backend: Übersicht](../adobe-commerce-optimizer/setup-a-new-aco-instance-with-commerce-paas-as-the-backend-overview.md)
   + [Verwalten von Adobe Commerce Optimizer-Instanzen](../adobe-commerce-optimizer/managing-instances.md)
   + [Aufnehmen von Beispieldaten](../adobe-commerce-optimizer/ingest-sample-data.md)
   + [Erste Abfrage mit GraphQL](../adobe-commerce-optimizer/first-query.md)
@@ -177,7 +178,7 @@ ht-degree: 2%
       + [Preisnachlässe bei Angebotspositionen](../cloud-infrastructure-and-self-hosted/b2b/quotes/quote-line-item-discount.md)
       + [Notizen zu Angebotspositionen](../cloud-infrastructure-and-self-hosted/b2b/quotes/quote-line-item-notes.md)
   + Anwendungsentwicklung und Upgrades {#application-development-and-upgrades}
-    + [Best Practices für das Ändern von Datenbanktabellen](https://experienceleague.adobe.com/docs/commerce-operations/implementation-playbook/best-practices/development/modifying-core-and-third-party-tables.html?lang=de)
+    + [Best Practices für das Ändern von Datenbanktabellen](https://experienceleague.adobe.com/docs/commerce-operations/implementation-playbook/best-practices/development/modifying-core-and-third-party-tables.html)
     + [Erstellen eines Moduls](../cloud-infrastructure-and-self-hosted/application-development-and-upgrades/create-module.md)
     + [Produktattribut hinzufügen](../cloud-infrastructure-and-self-hosted/application-development-and-upgrades/add-product-attribute.md)
     + [Beispiel für eine Injektion von Abhängigkeiten](../cloud-infrastructure-and-self-hosted/application-development-and-upgrades/dependency-injection.md)
@@ -203,7 +204,7 @@ ht-degree: 2%
     + [Installieren von App Builder-Apps über Adobe Exchange](../app-builder/foundations/install-app-builder-app.md)
   + Erstellen des ersten Programms {#first-app}
     + [Überblick](../app-builder/first-app/overview.md)
-    + [Generieren und Konfigurieren der .env-Datei](../app-builder/first-app/env-file.md)
+    + [Erzeugen und Konfigurieren der .env-Datei](../app-builder/first-app/env-file.md)
     + [Beschreibung und Verwendung der Datei app.config.yaml](../app-builder/first-app/app-config-yaml-file.md)
     + [Informationen zum Aktionsordner](../app-builder/first-app/actions-folder.md)
     + [Informationen zum Testordner](../app-builder/first-app/test-folder.md)
@@ -278,7 +279,7 @@ ht-degree: 2%
 
 + Erweiterbarkeit {#extensibility}
   + Commerce-Entwickleragent {#commerce-developer-agent}
-    + [Lernpfad für Entwickleragenten](https://experienceleague.adobe.com/de/docs/commerce-learn/ai-and-agentic-commerce/commerce-developer-agent/adobe-commerce-developer-agent-overview-technical-video)
+    + [Lernpfad für Entwickleragenten](https://experienceleague.adobe.com/en/docs/commerce-learn/ai-and-agentic-commerce/commerce-developer-agent/adobe-commerce-developer-agent-overview-technical-video)
 
 + Storefront-Entwicklung {#storefront-development}
   + Commerce-Storefront auf Edge Delivery Services {#edge-delivery-services}
@@ -313,7 +314,7 @@ ht-degree: 2%
     + [PWA Docker-Entwicklung](../pwa/pwa-docker-development.md)
     + [Einrichten von Venia für die Entwicklung](../pwa/set-up-venia-for-dev.md)
 
-+ [KI und agentischer Handel](https://experienceleague.adobe.com/de/docs/commerce-learn/ai-and-agentic-commerce/commerce-mcp/commerce-mcp-overview)
++ [KI und agentischer Handel](https://experienceleague.adobe.com/en/docs/commerce-learn/ai-and-agentic-commerce/commerce-mcp/commerce-mcp-overview)
 
 + Überwachung, Analysen und Support {#monitoring-analytics-support}
   + Beobachtbarkeit {#observability}
@@ -334,4 +335,4 @@ ht-degree: 2%
     + [Support-Tickets suchen, überprüfen, kommentieren und eskalieren](../monitoring-analytics-support/help-and-support/search-track-comment-escalate-support-ticket.md)
     + [Support-Ticket-Beobachter und -Status verwalten](../monitoring-analytics-support/help-and-support/add-remove-watchers-close-reopen-support-ticket.md)
 
-+ [Webinare und Veranstaltungen](https://experienceleague.adobe.com/de/docs/commerce-learn/webinars-and-events/business-growth/ai-innovation)
++ [Webinare und Veranstaltungen](https://experienceleague.adobe.com/en/docs/commerce-learn/webinars-and-events/business-growth/ai-innovation)
