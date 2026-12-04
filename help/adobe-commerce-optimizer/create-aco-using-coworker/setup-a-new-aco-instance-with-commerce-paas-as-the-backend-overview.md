@@ -60,7 +60,7 @@ Erfahren Sie, wie Adobe CX Enterprise Coworker beim Aufbau einer Adobe Commerce 
 
 Sehen Sie sich die Serie an, um sich die vollständige Anleitung anzusehen, oder sehen Sie sich einzelne Videos für einen bestimmten Teil des Prozesses erneut an.
 
->[!VIDEO](https://video.tv.adobe.com/v/3508992?learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3508999?captions=ger&learn=on)
 
 ## Verwandte Videos
 
