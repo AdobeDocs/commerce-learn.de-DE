@@ -2,9 +2,9 @@
 user-guide-title: Videos und Tutorials zu KI und Agent Commerce
 user-guide-description: Erfahren Sie in Videos und Tutorials mehr über die Funktionen von KI und agentem Commerce in Adobe Commerce.
 breadcrumb-title: KI und Agentic Commerce
-source-git-commit: 1e3b88ec32913a3f7c47490b0140d86eb3be4f18
+source-git-commit: 7d59ca483f8200ee622280aa628fd4cdf3bf233b
 workflow-type: tm+mt
-source-wordcount: '73'
+source-wordcount: '81'
 ht-degree: 2%
 ---
 
@@ -15,6 +15,7 @@ ht-degree: 2%
 + [Semantische Suche](./semantic-search.md)
 + Agent Commerce {#agentic-commerce}
   + [Produkterkennung](./commerce-ai-product-discovery.md)
+  + [KI-Produkterkennung für Commerce-Plattformen von Drittanbietern](./commerce-ai-product-discovery-third-party-platforms.md)
   + [Authoring mit Agenten](./agentic-authoring.md)
   + [agenzielle Entwicklung](./agentic-development.md)
 
