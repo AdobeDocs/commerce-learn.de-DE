@@ -8,14 +8,12 @@ level: Intermediate
 doc-type: Tutorial
 duration: 269
 jira: KT-20902
-last-substantial-update: 2026-04-27T00:00:00Z
+last-substantial-update: 2026-04-27
 source-git-commit: 63ac13d8c5a97ee81dcdd1f3785a9875aaf2a4db
 workflow-type: tm+mt
 source-wordcount: '852'
 ht-degree: 0%
-
 ---
-
 # Aufspaltung des Zahlungs-POC: Nächste Schritte nach dem Konzeptnachweis
 
 Das Demo-Dashboard und das Simulationsskript, das Sie in diesem Tutorial erstellt haben, sind absichtlich grob. Sie existieren, um das Muster zu beweisen. Auf dieser Seite wird ein praktischer Weg von der Machbarkeitsstudie zur App Builder-Entwicklung im Produktionsstil beschrieben.
@@ -23,9 +21,9 @@ Das Demo-Dashboard und das Simulationsskript, das Sie in diesem Tutorial erstell
 
 ## Schritt 1: Ersetzen des Demo-Dashboards durch eine Experience Cloud-UI-Erweiterung
 
-Die `demo-dashboard` Web-Aktion stellt HTML über eine Zeichenfolge innerhalb einer Node.js-Funktion bereit. Es funktioniert, aber es ist nicht das Produktionsmuster.
+Die Web-Aktion `demo-dashboard` stellt HTML über eine Zeichenfolge innerhalb einer Node.js-Funktion bereit. Es funktioniert, aber es ist nicht das Produktionsmuster.
 
-Der richtige Ersatz ist die `commerce-backend-ui-1` im `commerce-checkout-starter-kit` - eine React-App, die über die Adobe Admin UI SDK in die Commerce Admin Shell eingebettet ist. Siehe [Aufspaltung des Zahlungs-POC: Eingabeaufforderung zur Erweiterung der Experience Cloud](./experience-cloud-ui-prompt.md)Benutzeroberfläche für die Eingabeaufforderung zur Generierung.
+Der richtige Ersatz ist die Erweiterung `commerce-backend-ui-1` in der `commerce-checkout-starter-kit` - einer React-App, die über die Adobe Admin-Benutzeroberfläche von SDK in die Commerce Admin Shell eingebettet ist. Siehe [Zahlungs-POC aufteilen: Eingabeaufforderung für die Erweiterung der Experience Cloud-Benutzeroberfläche](./experience-cloud-ui-prompt.md) für die Erzeugungsaufforderung.
 
 **Änderungen:**
 * Benutzende melden sich über die Commerce Admin Shell an (IMS-Authentifizierung statt eines freigegebenen Geheimnisses)
@@ -45,15 +43,15 @@ Der Akzeptier-/Ablehnungsfluss in diesem PoC wird durch das Klicken eines Mensch
 
 **Das Integrationsmuster:**
 1. Ihr ERP-System erfasst Bargeld und ruft `POST /payment-accept` (die App Builder Web Action URL) mit `{ orderId: <entity_id> }` auf
-2. App Builder validiert den Aufruf (Bearer-Token oder API-Schlüssel — Authentifizierungs-Middleware zu `payment-accept` hinzufügen)
-3. App Builder ruft Commerce REST-`cash-received` auf
+2. App Builder validiert den Aufruf (Bearer-Token oder API-Schlüssel — Authentifizierung-Middleware zu `payment-accept` hinzufügen)
+3. App Builder ruft Commerce REST auf `cash-received`
 4. Commerce stellt Rechnungen aus und versendet die Bestellung
 
 Keine PHP-Änderungen erforderlich. Die REST-Oberfläche ist bereits vorhanden. Für die App Builder-Aktion ist nur ein sicherer Aufrufer anstelle einer Dashboard-Schaltfläche erforderlich.
 
-**Authentifizierungsoptionen für ERP-Aufrufer:**
+**Authentifizierungsoptionen für den ERP-Aufrufer:**
 * Adobe I/O Runtime unterstützt `require-adobe-auth: true` für IMS-Token (wenn Ihr ERP ein IMS-Token erhalten kann)
-* Für Nicht-Adobe-Systeme: Fügen Sie eine einfache API-Schlüsselprüfung in der `payment-accept` hinzu (überprüfen Sie eine Kopfzeile mit einem Geheimnis, das in der Umgebung der Aktion gespeichert ist)
+* Für Nicht-Adobe-Systeme: Fügen Sie eine einfache API-Schlüsselprüfung in der Aktion `payment-accept` hinzu (überprüfen Sie eine Kopfzeile mit einem Geheimnis, das in der Umgebung der Aktion gespeichert ist)
 
 
 ## Schritt 3 - API-Mesh als Broker-Ebene hinzufügen
@@ -66,43 +64,43 @@ Derzeit ruft App Builder Commerce REST direkt mit OAuth 1.0a-Anmeldeinformatione
 * Ratenbegrenzung und Caching - Schützen Sie Commerce vor Ereignisdatenverkehr mit hohem Volumen
 
 **Das Muster:**
-* Ersetzen `createCommerceClient(params, logger)` Aufrufe durch Aufrufe an Ihren API-Mesh-Endpunkt
+* `createCommerceClient(params, logger)` Aufrufe durch Aufrufe an Ihren API-Mesh-Endpunkt ersetzen
 * API-Mesh handhabt das OAuth-Signieren für Commerce
 
 
 ## Schritt 4: Reduzierung des PHP-Platzbedarfs
 
-Das aktuelle PHP-Modul behandelt fünf Dinge, die im Prozess bleiben müssen (siehe [Split Payment POC: Architektur- und Design-Entscheidungen](./architecture-and-decisions.md)). Mit zunehmender Reife der API-Oberfläche von Adobe Commerce können einige dieser Funktionen verschoben werden:
+Das aktuelle PHP-Modul behandelt fünf Dinge, die im Prozess bleiben müssen (siehe [Aufspaltung des Zahlungs-POC: Architektur- und Design-Entscheidungen](./architecture-and-decisions.md)). Mit zunehmender Reife der API-Oberfläche von Adobe Commerce können einige dieser Funktionen verschoben werden:
 
-**In Zukunft potenziell beweglich:**
+**In Zukunft möglicherweise beweglich:**
 * Die Store-Credit-REST-API entwickelt sich weiter - zukünftige Versionen können die Anwendung von Guthaben nach der Bestellung oder auf inaktive Warenkörbe unterstützen
 * Da immer mehr Commerce-Vorgänge asynchron sind, kann der Schwellenwert-Guard auf einen vorkonfigurierten API-Mesh-Resolver verschoben werden
 
 **Nicht beweglich (architektonische Einschränkungen):**
-* Die Zitatbearbeitung vor dem `placeOrder()` erfordert immer prozessinternen Code, es sei denn, Commerce stellt über einen API-First-Erweiterungspunkt einen fehlerfreien Hook zur Verfügung
-* Die REST-Endpunkte (`/V1/split-payment/*`) sind für diese Funktion spezifisch. Sie befinden sich in Commerce, weil sie Commerce-interne Services aufrufen
+* Die Zitatbearbeitung vor `placeOrder()` erfordert immer prozessinternen Code, es sei denn, Commerce stellt über einen API-First-Erweiterungspunkt einen fehlerfreien Hook zur Verfügung
+* Die REST-Endpunkte (`/V1/split-payment/*`) sind spezifisch für diese Funktion. Sie befinden sich in Commerce, weil sie Commerce-interne Services aufrufen
 
 
 ## Schritt 5: Hinzufügen eines weiteren Workflows zu App Builder
 
 Der aktuelle PoC tut eine Sache: die Auftragserteilung überwachen und dann Akzeptieren/Ablehnen aktivieren. Natürliche Erweiterungen:
 
-**Betrugs-Scoring vor der Annahme:**
-Rufen Sie in `payment-orchestrator` nach der Aufzeichnung ausstehender Barmittel eine Betrugs-Scoring-API auf, bevor das Orchestrierungsergebnis als endgültig betrachtet wird. Wenn der Score über einem Schwellenwert liegt, wird automatisch abgelehnt, anstatt auf eine Benutzeraktion zu warten.
+**Betrugsbewertung vor Akzeptieren:**
+Rufen Sie in `payment-orchestrator` nach der Aufzeichnung von ausstehendem Bargeld eine Betrugs-Scoring-API auf, bevor das Orchestrierungsergebnis als endgültig betrachtet wird. Wenn der Score über einem Schwellenwert liegt, wird automatisch abgelehnt, anstatt auf eine Benutzeraktion zu warten.
 
 **Benachrichtigungs-E-Mails:**
-Wenn `payment-accept` erfolgreich ist, senden Sie eine E-Mail (über Adobe Campaign, SendGrid oder eine beliebige HTTPS-API), die den Kunden darüber informiert, dass seine Barzahlung bestätigt wurde.
+Wenn `payment-accept` erfolgreich ist, senden Sie eine E-Mail-Trigger (über Adobe Campaign, SendGrid oder eine beliebige HTTPS-API), die den Kunden darüber informiert, dass seine Barzahlung bestätigt wurde.
 
 **Treuepunktpreise:**
 Nachdem die Barzahlung bestätigt wurde, rufen Sie eine Treue-API auf, um Punkte zu vergeben. Dies ist reine App Builder - kein PHP erforderlich.
 
-**Verarbeitung der Zeitüberschreitung:**
-Fügen Sie eine geplante App Builder-Aktion (unter Verwendung von `cron` in `app.config.yaml`) hinzu, die Bestellungen mit `split_cash_status = 'pending'` älter als X Tage sucht und automatisch ablehnt.
+Behandlung der **Zeitüberschreitung:**
+Fügen Sie eine geplante App Builder-Aktion (unter Verwendung von `cron` in `app.config.yaml`) hinzu, die nach Bestellungen sucht, deren Alter `split_cash_status = 'pending'` älter als X Tage ist, und diese automatisch ablehnt.
 
 
 ## Schritt 6: Bereitstellung für Produktion
 
-Der POC ist für `Stage` Arbeitsbereich konfiguriert. Wechseln zur Produktion:
+Der POC ist für den Arbeitsbereich `Stage` konfiguriert. Wechseln zur Produktion:
 
 ```bash
 # Switch to production workspace
@@ -117,12 +115,12 @@ aio app deploy
 ```
 
 **Checkliste für die Produktionsbereitschaft:**
-* [ ] `DEMO_UI_SECRET` festgelegt (oder das Demo-Dashboard durch die Experience Cloud-Benutzeroberfläche ersetzt)
+* [ ] `DEMO_UI_SECRET` festgelegt (oder das Demo-Dashboard wurde durch die Experience Cloud-Benutzeroberfläche ersetzt)
 * [ ] `LOG_LEVEL=warn` oder `error` in Produktion (nicht `debug`)
 * [ ] `PAYMENT_THRESHOLD` entspricht der Commerce-Produktionskonfiguration
-* [ ] Anmeldedaten für die Commerce-Integration in `.env` für eine dedizierte Produktionsintegration (nicht für Staging)
-* [ ] Fastly IP-Zulassungsliste mit App Builder Production Egress-IPs (Commerce Cloud) aktualisiert
-* [ ] E/A-Ereignisregistrierung in Produktionsarbeitsbereich bestätigt
+* [ Die Anmeldeinformationen für die Commerce-Integration von ] in `.env` gelten für eine dedizierte Produktionsintegration (nicht für Staging)
+* [ ] Schnelle IP-Zulassungsliste aktualisiert mit App Builder Production Egress-IPs (Commerce Cloud)
+* [ ] E/A-Ereignisregistrierung im Produktionsarbeitsbereich bestätigt
 
 
 ## Architekturübersicht

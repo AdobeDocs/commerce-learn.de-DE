@@ -8,17 +8,15 @@ level: Intermediate
 doc-type: Tutorial
 duration: 115
 jira: KT-20902
-last-substantial-update: 2026-04-27T00:00:00Z
+last-substantial-update: 2026-04-27
 source-git-commit: 63ac13d8c5a97ee81dcdd1f3785a9875aaf2a4db
 workflow-type: tm+mt
 source-wordcount: '243'
 ht-degree: 0%
-
 ---
-
 # Aufspaltung des Zahlungs-POC: Umgebungsvariablen-Referenz
 
-In jeder Komponente werden dieselben vier Commerce OAuth-Anmeldeinformationen verwendet. Erstellen Sie **[!UICONTROL Commerce Admin]** eine **[!UICONTROL Integration]** und verwenden Sie dann die vier Werte in jeder `.env` unten stehenden Datei erneut. ([&#x200B; Aktivierungsschritte finden Sie unter „Zahlungs-POC aufteilen: Voraussetzungen &#x200B;](./prerequisites-and-setup.md) Umgebungseinrichtung“.)
+In jeder Komponente werden dieselben vier Commerce OAuth-Anmeldeinformationen verwendet. Erstellen Sie in **[!UICONTROL Commerce Admin]** einen **[!UICONTROL Integration]** und verwenden Sie dann die vier Werte in jeder `.env`-Datei unten erneut. (Siehe [Aufspaltung des Zahlungs-POC: Voraussetzungen und Einrichtung der Umgebung](./prerequisites-and-setup.md) für die Aktivierungsschritte.)
 
 ## Die vier OAuth-Anmeldeinformationen (überall verwendet)
 
@@ -34,7 +32,7 @@ In jeder Komponente werden dieselben vier Commerce OAuth-Anmeldeinformationen ve
 
 ### `split-payment-orchestrator/.env`
 
-Kopieren Sie aus `.env.example` in das Orchestrierungsverzeichnis. Diese Datei nicht übertragen.
+Kopieren Sie von `.env.example` in das Orchestrierungsverzeichnis. Diese Datei nicht übertragen.
 
 ```dotenv
 # Commerce REST base URL — no trailing slash
@@ -92,7 +90,7 @@ COMMERCE_INTEGRATION_ACCESS_TOKEN_SECRET=
 
 ### `commerce-backend-ui-1/.env.simulation`
 
-Kopieren Sie aus `.env.simulation.example` im selben Verzeichnis.
+Von `.env.simulation.example` in dasselbe Verzeichnis kopieren.
 
 ```dotenv
 COMMERCE_BASE_URL=https://your-store.example.com
@@ -105,13 +103,13 @@ COMMERCE_ACCESS_TOKEN_SECRET=
 
 ## Notizen
 
-**`PAYMENT_THRESHOLD`** - Muss mit `split_payment/general/threshold` in **[!UICONTROL Commerce]** Systemkonfiguration übereinstimmen. Beide Seiten `100` standardmäßig, wenn der Wert fehlt, nicht numerisch ist oder kleiner oder gleich `0` ist. Wenn Sie den Schwellenwert in **[!UICONTROL Commerce]** ändern, aktualisieren Sie die App Builder-`.env` entsprechend.
+**`PAYMENT_THRESHOLD`** - Muss mit `split_payment/general/threshold` in der Systemkonfiguration **[!UICONTROL Commerce]** übereinstimmen. Der Standardwert für beide Seiten ist `100`, wenn der Wert fehlt, nicht numerisch ist oder kleiner oder gleich `0` ist. Wenn Sie den Schwellenwert in **[!UICONTROL Commerce]** ändern, aktualisieren Sie die App Builder `.env` entsprechend.
 
-**`DEMO_UI_SECRET`** - Optional, aber empfohlen für alle Bereitstellungen, die nicht localhost sind. Jeder Benutzer mit der Dashboard-URL kann Bestellungen auflisten und ausführen, akzeptieren und ablehnen, wenn diese leer ist. Legen Sie für eine echte Staging-Umgebung gemeinsame geheime Daten fest.
+**`DEMO_UI_SECRET`** — Optional, aber empfohlen für jede Bereitstellung, die nicht localhost ist. Jeder Benutzer mit der Dashboard-URL kann Bestellungen auflisten und ausführen, akzeptieren und ablehnen, wenn diese leer ist. Legen Sie für eine echte Staging-Umgebung gemeinsame geheime Daten fest.
 
 **`COMMERCE_BASE_URL`** - Geben Sie nie einen Schrägstrich am Ende an. Der Commerce REST-Client hängt `/rest/V1/` automatisch an.
 
-**`AIO_CLI_ENV`** - Für den **[!UICONTROL Stage]**-Arbeitsbereich auf `stage` festgelegt. Ändern Sie in `prod` , wenn Sie für **[!UICONTROL Production]** bereitstellen.
+**`AIO_CLI_ENV`** - Für den Arbeitsbereich **[!UICONTROL Stage]** auf `stage` festlegen. Ändern Sie in `prod`, wenn Sie für **[!UICONTROL Production]** bereitstellen.
 
 
 {{$include /help/_includes/split-payment-ai-tools-related-links.md}}

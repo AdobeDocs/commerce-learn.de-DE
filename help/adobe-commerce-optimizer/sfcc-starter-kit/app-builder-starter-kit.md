@@ -7,16 +7,14 @@ role: Developer
 level: Beginner
 doc-type: Technical Video
 duration: 644
-last-substantial-update: 2025-10-21T00:00:00Z
+last-substantial-update: 2025-10-21
 jira: KT-19016
 exl-id: c856ec28-e757-4bb5-95c3-6237554820c0
 source-git-commit: 456f3cae8c45d137a195456692c2d11204126bb7
 workflow-type: tm+mt
 source-wordcount: '213'
 ht-degree: 0%
-
 ---
-
 # Erfahren Sie mehr über die Architektur des Salesforce Commerce Cloud Starter Kit
 
 Erfahren Sie, wie Sie das App Builder Starter Kit für Salesforce Commerce Cloud mithilfe von Adobe Commerce Optimizer einrichten und bereitstellen. Erfahren Sie mehr über das Erstellen eines neuen Projekts in der Adobe Developer Console, das Hinzufügen erforderlicher APIs und das Herunterladen der JSON-Arbeitsbereich-Datei. Erfahren Sie mehr über den Prozess zum Klonen des Starter Kit-Repositorys, das Einrichten von Konfigurationsdateien und das Installieren der Adobe IO-CLI, um die lokale Codebasis mit dem Entwicklungs-Konsolen-Projekt zu verknüpfen. Machen Sie sich mit dem Ausfüllen von Umgebungsvariablen und dem Synchronisieren von Site-Details vertraut und überprüfen Sie, ob die App erfolgreich erstellt und bereitgestellt wurde. Lernen Sie einige Onboarding-Schritte wie Registrierungsaktionen kennen, und die Bereitstellung wird im Arbeitsbereich der Dev-Konsole bestätigt.

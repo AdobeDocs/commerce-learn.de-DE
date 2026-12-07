@@ -12,9 +12,7 @@ source-git-commit: 63ac13d8c5a97ee81dcdd1f3785a9875aaf2a4db
 workflow-type: tm+mt
 source-wordcount: '572'
 ht-degree: 0%
-
 ---
-
 # Erstellen eines aufgeteilten Zahlungs-POC: App Builder- und KI-Tools
 
 Dies ist das erste einer Reihe von Tutorials, die Sie mit der Verwendung der KI-unterstützten Entwicklung vertraut machen, um einen Machbarkeitsnachweis für die Aufspaltung der Zahlung zu erstellen. Sie arbeiten mit Adobe App Builder und Adobe Commerce in der Cloud (PaaS) oder lokal und gehen von einer Übersicht in dieser Sitzung zu den praktischen Tutorials, die folgen. Erwarten Sie Ziele, eine allgemeine Architektur und eine Roadmap zu dem, was der Rest der Serie abdeckt.
@@ -36,8 +34,8 @@ Split-Zahlungssystem, bei dem Kunden mit einer Kombination aus Nachnahme und Vor
 
 Das Tutorial zeigt ein absichtliches und wiederholbares Entscheidungs-Framework:
 
-* **Was in PHP bleiben muss:** alles, was synchron im Commerce-Anfragezyklus läuft oder Commerce-interne APIs ohne saubere externe Oberfläche aufruft
-* **Was zu App Builder wechselt:** alles andere - Ereignisverarbeitung, Benutzer-Workflow, externe Integrationen und Tools für die Benutzereingabe
+* **Was in PHP bleiben muss:** Alles, was im Commerce-Anfragezyklus synchron ausgeführt wird oder Commerce-interne APIs ohne saubere externe Oberfläche aufruft
+* **Was zu App Builder wechselt:** Alles andere - Ereignisverarbeitung, Benutzer-Workflow, externe Integrationen und Tools, die auf Benutzer ausgerichtet sind
 
 Es geht nicht darum, „alles nach App Builder zu verschieben“. Es ist ein praktischer, ehrlicher Ausgangspunkt für Teams, die die Umstellung ohne Umschreibung beginnen müssen.
 
