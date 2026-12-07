@@ -43,4 +43,4 @@ Der Shopper MCP Server für Adobe Commerce hilft Entwicklern beim Erstellen benu
 
 ## Zusätzliche Ressourcen
 
-Weitere Informationen zum MCP-Server für Erstkäufer finden Sie im Handbuch [MCP-Server für Erstkäufer](https://experienceleague.adobe.com/en/docs/commerce/shopper-mcp/overview).
+Weitere Informationen zum MCP-Server für Erstkäufer finden Sie im Handbuch [MCP-Server für Erstkäufer](https://experienceleague.adobe.com/de/docs/commerce/shopper-mcp/overview).
