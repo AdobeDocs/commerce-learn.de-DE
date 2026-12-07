@@ -8,37 +8,35 @@ level: Intermediate
 doc-type: Tutorial
 duration: 503
 jira: KT-20902
-last-substantial-update: 2026-04-27T00:00:00Z
+last-substantial-update: 2026-04-27
 source-git-commit: 63ac13d8c5a97ee81dcdd1f3785a9875aaf2a4db
 workflow-type: tm+mt
-source-wordcount: '1207'
+source-wordcount: '1217'
 ht-degree: 1%
-
 ---
-
 # Aufspaltung des Zahlungs-POC: Commerce-Modul-KI-Eingabeaufforderung
 
-Verwenden Sie diese Seite, um die vollständige Eingabeaufforderung zu kopieren, die das `Client_SplitPayment` Modul „In-Process“ generiert: REST, Sitzungsbehandlung, **[!UICONTROL Checkout]** und **[!UICONTROL Admin]** für den Konzeptnachweis für aufgeteilte Zahlungen. Der Benutzer-Workflow verbleibt in App Builder.
+Verwenden Sie diese Seite, um die vollständige Eingabeaufforderung zu kopieren, die das `Client_SplitPayment`-In-Process-Modul generiert: REST, Sitzungsbehandlung, **[!UICONTROL Checkout]** und **[!UICONTROL Admin]** Anzeige für den aufgeteilten Zahlungsnachweis des Konzepts. Der Benutzer-Workflow verbleibt in App Builder.
 
 ## So verwenden Sie diese Eingabeaufforderung
 
-Kopieren Sie alles von **PROMPT START** bis **Ende der Eingabeaufforderung** nach Cursor (mit Claude) oder direkt nach Claude. Führen Sie sie aus dem Stammverzeichnis Ihres Commerce-Projekts oder aus einem Verzeichnis aus, in dem die API Dateien erstellen kann.
+Kopieren Sie alles von **PROMPT START** bis **Ende der Eingabeaufforderung** in den Cursor (mit Claude) oder direkt in Claude. Führen Sie sie aus dem Stammverzeichnis Ihres Commerce-Projekts oder aus einem Verzeichnis aus, in dem die API Dateien erstellen kann.
 
 ## Vor der Ausführung anpassen
 
-* Ersetzen Sie `Client` durch den tatsächlichen Anbieternamen.
-* Ändern Sie `SplitPayment`, wenn Sie einen anderen Modulnamen verwenden möchten.
+* `Client` durch den tatsächlichen Anbieternamen ersetzen.
+* Ändern Sie `SplitPayment`, wenn Sie einen anderen Modulnamen wünschen.
 * Wenn die Site ein benutzerdefiniertes Design verwendet, müssen die Layout-XML- und RequireJS-Pfade möglicherweise geändert werden.
-* Wenn Ihre **[!UICONTROL Cash on delivery]** einen anderen Code als `cashondelivery` verwendet, aktualisieren Sie `payment-method-helper.js`.
+* Wenn Ihre Methode **[!UICONTROL Cash on delivery]** einen anderen Code als `cashondelivery` verwendet, aktualisieren Sie `payment-method-helper.js`.
 
 
 ## Die Eingabeaufforderung
 
-**PROMPT START**
+**EINGABEAUFFORDERUNG START**
 
 Sie generieren ein vollständiges, produktionsfähiges Adobe Commerce 2.4.5+ In-Process-Modul für eine Split-Payment-Funktion. Dieses Modul ist der dünne PHP-Adapter, der die richtige REST-Oberfläche bereitstellt und die richtigen Daten zum richtigen Zeitpunkt im Commerce-Lebenszyklus anbringt. Die gesamte Workflow-Logik des Benutzers lebt in Adobe App Builder (nicht in diesem Modul).
 
-**Modulidentität:**
+**Modul-Identität:**
 * Anbieter: `Client`
 * Modul: `SplitPayment`
 * Vollständiger Name: `Client_SplitPayment`
@@ -46,7 +44,7 @@ Sie generieren ein vollständiges, produktionsfähiges Adobe Commerce 2.4.5+ In-
 * Speicherort: `app/code/Client/SplitPayment/`
 * Abhängigkeiten: `Magento_Checkout`, `Magento_CustomerBalance`, `Magento_Sales`, `Magento_Quote`, `Magento_WebApi`, `Magento_AdobeCommerceEventsClient`
 
-Generieren Sie jede Datei, die in der folgenden Dateistruktur aufgeführt ist. Lassen Sie keine Datei aus. Verwenden Sie `declare(strict_types=1)` in allen PHP-Dateien.
+Generieren Sie jede Datei, die in der folgenden Dateistruktur aufgeführt ist. Lassen Sie keine Datei aus. `declare(strict_types=1)` in allen PHP-Dateien verwenden.
 
 
 ### Zu erzeugende Dateistruktur
@@ -145,11 +143,11 @@ Fügen Sie diese Spalten zu `sales_order` hinzu (Ressource: `sales`):
 | `split_sc_invoice_id` | int unsigniert | Ja | Entitäts-ID der Gutschriftsrechnung speichern |
 | `split_cash_invoice_id` | int unsigniert | Ja | Entitäts-ID der Kassenrechnung |
 
-Generieren Sie auch die `db_schema_whitelist.json` für diese Spalten.
+Generieren Sie auch den `db_schema_whitelist.json` für diese Spalten.
 
 #### &#x200B;2. Erweiterungsattribute (`etc/extension_attributes.xml`)
 
-Fügen Sie `split_store_credit_amount` (float), `split_cash_amount` (float), `split_cash_status` (string) zu hinzu:
+`split_store_credit_amount` (Gleitkommazahl), `split_cash_amount` (Gleitkommazahl), `split_cash_status` (Zeichenfolge) hinzufügen zu:
 * `Magento\Quote\Api\Data\CartInterface`
 * `Magento\Sales\Api\Data\OrderInterface`
 * `Magento\Sales\Api\Data\OrderPaymentInterface`
@@ -164,7 +162,7 @@ POST /V1/split-payment/orders/:orderId/cash-decline   → Magento_Sales::cancel
 
 Alle drei sind `Client\SplitPayment\Api\SplitPaymentManagementInterface` zugeordnet.
 
-#### &#x200B;4. I/O-Ereignisse (`etc/io_events.xml`)
+#### &#x200B;4. E/A-Ereignisse (`etc/io_events.xml`)
 
 `observer.sales_order_place_before` abonnieren und Felder einschließen:
 `entity_id`, `quote_id`, `increment_id`, `subtotal`, `split_store_credit_amount`, `split_cash_amount`, `split_cash_status`
@@ -184,17 +182,17 @@ Speichert deklarierte aufgeteilte Beträge in der Kassensitzung. Muss Folgendes 
 **`setSplitPayment(float $storeCreditAmount, float $cashAmount, ?string $cartId = null): bool`**
 * Validiert den Warenkorb, der zur aktuellen Sitzung gehört (durch Vergleich numerischer und maskierter Anführungszeichen-IDs)
 * Speichert Beträge in `SplitPaymentSession`
-* Gibt bei Erfolg `true` zurück; gibt bei Fehlschlag `LocalizedException` mit allgemeiner Meldung aus.
+* Gibt bei Erfolg `true` zurück; löst bei Fehler `LocalizedException` mit einer generischen Meldung aus
 
 **`markCashReceived(int $orderId): bool`**
-* Lädt Reihenfolge nach `entity_id`
+* Ladereihenfolge nach `entity_id`
 * Validiert `split_cash_status === 'pending'`
 * Setzt Status auf `received`, Status auf `processing`
 * Fügt einen Verlaufskommentar hinzu: `"Cash payment of $X.XX received."`
 * Aufrufe `SplitInvoiceService::createCashPortionInvoice($orderId)`
 * Fügt einen Kommentar mit der Inkrement-ID der Kassenrechnung hinzu
-* Anrufe `createShipmentIfPossible($orderId)` - Erstellt eine Lieferung mit `ShipOrder::execute()`, wenn versandfähige Artikel vorhanden sind
-* Gibt `true` zurück; gibt bei einem Fehler eine generische `LocalizedException` aus.
+* Anrufe `createShipmentIfPossible($orderId)` - Erstellt eine Sendung mit `ShipOrder::execute()`, wenn versandfähige Artikel vorhanden sind
+* Gibt `true` zurück; löst generisches `LocalizedException` bei einem Fehler aus
 
 **`markCashDeclined(int $orderId): bool`**
 * Ladereihenfolge
@@ -203,22 +201,22 @@ Speichert deklarierte aufgeteilte Beträge in der Kassensitzung. Muss Folgendes 
 * Setzt den Status auf `declined`, fügt Kommentar hinzu: `"Cash payment declined (simulated fraud check)."`
 * Speichert die Bestellung
 * Aufrufe `OrderManagement::cancel($orderId)`
-* Gibt `true` zurück; löst bei einem Fehler eine generische `LocalizedException` aus
+* Gibt `true` zurück; löst bei einem Fehler das generische `LocalizedException` aus
 
 #### &#x200B;7. `PlaceOrderPlugin` — aroundPlaceOrder auf `QuoteManagement`
 
 Dies ist das wichtigste Plug-in. Ausführungen `aroundPlaceOrder`:
 
-1. Angebot laden; falls nicht aktiv, sofort `$proceed()` aufrufen
+1. Angebot laden; wenn nicht aktiv, sofort `$proceed()` aufrufen
 2. `SplitPaymentSession::getAmounts()` lesen
-3. Wenn das Angebot `customer_balance_amount_used > 0` wird, rufen Sie `BalanceManagementInterface::remove($cartId)` auf (`LocalizedException` behandeln — als allgemeine Nachricht protokollieren und erneut auslösen)
-4. `recollectQuoteForBalanceOperation()` aufrufen — lädt Angebot, ruft `collectTotals()` auf, speichert (innerhalb von `beginBalanceApply()` / `endBalanceApply()`, um das Plug-in für die Gesamtreparatur zu unterdrücken)
-5. Falls `$storeCredit > 0`, `BalanceManagementInterface::apply($cartId, $storeCredit)` aufrufen (Fehler beheben)
+3. Wenn `customer_balance_amount_used > 0` für das Angebot angegeben ist, rufen Sie `BalanceManagementInterface::remove($cartId)` auf (behandeln Sie `LocalizedException` — protokollieren Sie und lösen Sie sie als allgemeine Nachricht erneut aus)
+4. Aufruf `recollectQuoteForBalanceOperation()` — Lädt das Angebot, ruft `collectTotals()` auf, speichert (innerhalb von `beginBalanceApply()` / `endBalanceApply()`, um das Plug-in für die Gesamtreparatur zu unterdrücken)
+5. Wenn `$storeCredit > 0`, `BalanceManagementInterface::apply($cartId, $storeCredit)` aufrufen (Fehler beheben)
 6. Angebot neu laden; Erweiterungsattribute festlegen: `split_store_credit_amount`, `split_cash_amount`, `split_cash_status = 'pending'`
-7. `payment->additional_information['client_split_payment']` als `['store_credit' => x, 'cash' => y]` speichern
+7. `payment->additional_information['client_split_payment']` speichern als `['store_credit' => x, 'cash' => y]`
 8. Zitat speichern
-9. `$proceed()`, ID der Erfassungsreihenfolge
-10. `SplitPaymentSession::clear()`
+9. Aufruf `$proceed()`, ID der Erfassungsreihenfolge
+10. `SplitPaymentSession::clear()` aufrufen
 11. Kennung der Rücksendung
 
 #### &#x200B;8. `CopySplitPaymentToOrder` — Beobachter auf `sales_model_service_quote_submit_before`
@@ -227,87 +225,87 @@ Liest aufgeteilte Beträge aus Sitzungs- → Zahlungs-Zusatzinformationen → An
 
 #### &#x200B;9. `AutoInvoiceStoreCreditOnOrderPlace` — Beobachter auf `sales_order_place_after`
 
-Wenn der Auftrag nach der Auftragserteilung über einen Store-Guthabenbetrag (`split_store_credit_amount > 0`) verfügt, rufen Sie `SplitInvoiceService::createStoreCreditPortionInvoice($orderId)` an, um den Store-Guthabenanteil sofort zu fakturieren.
+Wenn die Bestellung nach der Auftragserteilung über einen Store-Guthabenbetrag (`split_store_credit_amount > 0`) verfügt, rufen Sie `SplitInvoiceService::createStoreCreditPortionInvoice($orderId)` an, um den Store-Guthabenanteil sofort zu fakturieren.
 
 #### 10. `SplitInvoiceService`
 
 **`createStoreCreditPortionInvoice(int $orderId): ?int`**
-Erstellt eine Rechnung nur für den Gutschriftanteil des Geschäfts. Setzt `customer_balance_amount` auf der Rechnung auf den Gutschriftsbetrag. Registriert und speichert die Rechnung. Gibt bei einem Fehler die Rechnungsentitäts-ID oder null aus (Protokoll; nicht erneut auslösen).
+Erstellt eine Rechnung nur für den Gutschriftanteil des Geschäfts. Setzt `customer_balance_amount` auf der Rechnung, um den Gutschriftsbetrag zu speichern. Registriert und speichert die Rechnung. Gibt bei einem Fehler die Rechnungsentitäts-ID oder null aus (Protokoll; nicht erneut auslösen).
 
 **`createCashPortionInvoice(int $orderId): ?int`**
 Erstellt eine Rechnung für den Baranteil (die verbleibenden Auftragspositionen/Beträge, die nicht von der SC-Rechnung abgedeckt sind). Registriert und speichert. Gibt bei einem Fehler die Entitäts-ID oder null zurück.
 
-#### &#x200B;11. `CheckoutPlugin` — `PaymentInformationManagement`
+#### &#x200B;11. `CheckoutPlugin` — am `PaymentInformationManagement`
 
 Plug-in auf `Magento\Checkout\Model\PaymentInformationManagement::savePaymentInformationAndPlaceOrder`. Bevor Sie fortfahren:
 * Laden des Angebots aus der Checkout-Sitzung
-* Abrufen des konfigurierten Schwellenwerts: `Magento\Framework\App\Config\ScopeConfigInterface::getValue('split_payment/general/threshold')`, `100`
-* Wenn `$quote->getGrandTotal() > $threshold`, werfen Sie `LocalizedException('Payment could not be processed. Please try again or contact support.')`
+* Abrufen des konfigurierten Schwellenwerts: `Magento\Framework\App\Config\ScopeConfigInterface::getValue('split_payment/general/threshold')`, Standard: `100`
+* Wenn `$quote->getGrandTotal() > $threshold`, `LocalizedException('Payment could not be processed. Please try again or contact support.')` auslösen
 
-#### &#x200B;12. `CapCustomerBalanceCollectPlugin` — auf `Customerbalance` Gesamtbetrag
+#### &#x200B;12. `CapCustomerBalanceCollectPlugin` — am `Customerbalance` insgesamt
 
-Nach der Ausführung des nativen Sammelvorgangs für den Kundensaldo ist die Obergrenze auf `customer_balance_amount_used` zu `SplitPaymentSession::getAmounts()['store_credit']`. Dadurch wird verhindert, dass Commerce den gesamten Kundensaldo überzieht, wenn der Kunde einen kleineren Anteil des Filialguthabens angegeben hat.
+Nach den Ausführungen des nativen Debitorensaldos zur Gesamterfassung ist die Obergrenze `customer_balance_amount_used` auf `SplitPaymentSession::getAmounts()['store_credit']` zu begrenzen. Dadurch wird verhindert, dass Commerce den gesamten Kundensaldo überzieht, wenn der Kunde einen kleineren Anteil des Filialguthabens angegeben hat.
 
-#### &#x200B;13. `FixSplitPaymentGrandTotalPlugin` — `Quote\Address\Total\Grand`
+#### &#x200B;13. `FixSplitPaymentGrandTotalPlugin` — am `Quote\Address\Total\Grand`
 
-Nach der Gesamterhebung der Gesamtsumme: Wenn eine Aufspaltungszahlungssitzung vorhanden ist und `isBalanceApplyInProgress()` „false“ ist, setzen Sie die Gesamtsumme des Angebots auf den Barbetrag der Sitzung. Dadurch wird in der Benutzeroberfläche an der Kasse nur angezeigt, was in bar fällig ist.
+Nach der Gesamterhebung der Gesamtsumme: Wenn eine aufgeteilte Zahlungssitzung vorhanden ist und `isBalanceApplyInProgress()` „false“ ist, setzen Sie die Gesamtsumme des Angebots auf den Barbetrag der Sitzung. Dadurch wird in der Benutzeroberfläche an der Kasse nur angezeigt, was in bar fällig ist.
 
-#### &#x200B;14. `FixInvoiceCustomerBalanceAfterTotalsPlugin` — `Sales\Model\Order\Invoice`
+#### &#x200B;14. `FixInvoiceCustomerBalanceAfterTotalsPlugin` — am `Sales\Model\Order\Invoice`
 
-Wenn die zugehörige Bestellung der Rechnung nach dem Einzug der Rechnungssummen einen `split_sc_invoice_id` aufweist, korrigieren Sie die `customer_balance_amount` auf der Rechnung, um eine doppelte Zuordnung der Warenkorbgutschrift zu verhindern.
+Wenn nach dem Erfassen der Rechnungssummen die zugehörige Bestellung der Rechnung einen `split_sc_invoice_id` aufweist, korrigieren Sie die `customer_balance_amount` auf der Rechnung, um eine doppelte Anwendung der Filialgutschrift zu verhindern.
 
-#### &#x200B;15. `SplitPaymentZeroTotalPlugin` — `Payment\Model\Checks\ZeroTotal`
+#### &#x200B;15. `SplitPaymentZeroTotalPlugin` — am `Payment\Model\Checks\ZeroTotal`
 
-Nachnahme bei `SplitPaymentSession::getAmounts()['cash'] > 0` zulassen, auch wenn die Gesamtsumme des Angebots 0 USD beträgt (da die gesamte Bestellung durch eine Gutschrift im Geschäft abgedeckt ist).
+Nachnahme bei `SplitPaymentSession::getAmounts()['cash'] > 0` zulassen, auch wenn die Gesamtsumme des Angebots 0 $ beträgt (da die Gutschrift des Geschäfts die gesamte Bestellung abdeckt).
 
-#### &#x200B;16. `LayoutProcessorPlugin` — `Checkout\Block\Checkout\LayoutProcessor`
+#### &#x200B;16. `LayoutProcessorPlugin` — am `Checkout\Block\Checkout\LayoutProcessor`
 
 Nachdem das Layout verarbeitet wurde:
-* Fügen Sie die `Client_SplitPayment/js/view/payment/split-payment` Komponente in die `additional` untergeordneten Elemente der Komponente `cashondelivery` Zahlungsmethode unter `components.checkout.children.steps.children.billing-step.children.payment.children.renders.children.offline-payments.children.cashondelivery.children.additional` ein.
-* Entfernen Sie die native UI-Komponente „Store-Guthaben“ (`customerBalance`, `useStoreCredit`) aus dem Zahlungsschritt - die Split-Zahlungskomponente steuert die Anzeige/Anwendung der Store-Guthaben
+* Fügen Sie die Komponente `Client_SplitPayment/js/view/payment/split-payment` in die `additional` untergeordneten Elemente der Komponente `cashondelivery` der Zahlungsmethode unter `components.checkout.children.steps.children.billing-step.children.payment.children.renders.children.offline-payments.children.cashondelivery.children.additional` ein.
+* Entfernen Sie die native UI-Komponente „Store-Guthaben“ (`customerBalance`, `useStoreCredit`) aus dem Zahlungsschritt - die Komponente „Aufspaltung der Zahlung“ steuert die Anzeige/Anwendung des Store-Guthabens
 
-#### &#x200B;17. `OrderRepositoryPlugin` — `OrderRepositoryInterface`
+#### &#x200B;17. `OrderRepositoryPlugin` — am `OrderRepositoryInterface`
 
-Hydrieren Sie nach dem `get()` und `getList()` die Erweiterungsattribute der Bestellung aus den flachen `sales_order` (`split_store_credit_amount`, `split_cash_amount`, `split_cash_status`).
+Nach `get()` und `getList()` die Erweiterungsattribute der Bestellung aus den flachen `sales_order` Spalten (`split_store_credit_amount`, `split_cash_amount`, `split_cash_status`) hydrieren.
 
-#### &#x200B;18. `AdminSplitPaymentTitlePlugin` — `Payment\Block\Info`
+#### &#x200B;18. `AdminSplitPaymentTitlePlugin` — am `Payment\Block\Info`
 
-Wenn nach `getTitle()` Rückgabe die Zahlungsmethode `cashondelivery` ist und die Bestellung eine aufgeteilte Zahlung aufweist, hängen Sie `" (Split: Cash $X.XX + Store Credit $Y.YY)"` an den Titel an.
+Wenn nach der Rückgabe von `getTitle()` die Zahlungsmethode `cashondelivery` ist und die Bestellung eine aufgeteilte Zahlung aufweist, hängen Sie `" (Split: Cash $X.XX + Store Credit $Y.YY)"` an den Titel an.
 
-#### &#x200B;19. `OrderPaymentPlugin` — `Sales\Block\Adminhtml\Order\Payment`
+#### &#x200B;19. `OrderPaymentPlugin` — am `Sales\Block\Adminhtml\Order\Payment`
 
 Hängen Sie in `_beforeToHtml` oder über „afterToHtml“ die aufgeteilten Zahlungsdetails (Barbetrag, Kreditbetrag speichern, Status) an den Zahlungsblock &quot;HTML&quot; in der Commerce Admin-Auftragsansicht an.
 
 #### &#x200B;20. Storefront Store-Guthabencontroller
 
-`Controller/Checkout/StoreCreditBalance.php` — Strecke: `GET /splitpayment/checkout/storecreditbalance`
+`Controller/Checkout/StoreCreditBalance.php` — Route: `GET /splitpayment/checkout/storecreditbalance`
 
-Gibt JSON zurück: `{"balance": float, "logged_in": bool}`. Wenn der Kunde nicht angemeldet ist, gibt `{"balance": 0, "logged_in": false}` zurück. Liest den Saldo aus `Magento\CustomerBalance\Model\Balance`.
+Gibt JSON zurück: `{"balance": float, "logged_in": bool}`. Wenn der Kunde nicht angemeldet ist, gibt `{"balance": 0, "logged_in": false}` zurück. Liest den Saldo von `Magento\CustomerBalance\Model\Balance`.
 
-Registrieren Sie die Frontend-Route in `etc/frontend/routes.xml` bei `frontName="splitpayment"`.
+Frontend-Route in `etc/frontend/routes.xml` bei `frontName="splitpayment"` registrieren.
 
-#### &#x200B;21. Checkout-KnockoutJS-Komponente — `split-payment.js`
+#### &#x200B;21. Checkout-KnockoutJS-Komponente - `split-payment.js`
 
 Eine `uiComponent`, die:
-* Ermittelt, wann die `cashondelivery` Zahlungsmethode ausgewählt ist (`quote.paymentMethod.subscribe`)
-* Lädt den Speicherguthaben-Saldo des Kunden über `GET /splitpayment/checkout/storecreditbalance`
-* Füllen Sie das Feld Barbetrag mit der vollständigen Bestellsumme vorab aus (berechnet aus `total_segments` ohne `grand_total` und `customerbalance` - verwendet `grand_total` nie direkt, da dies auf den Barrest gesetzt werden kann).
-* Wenn der Kunde die Eingabe des Barbetrags ändert: Berechnet den erforderlichen Warenkredit = Bestellsumme − Bargeld; validiert; Beiträge zu `POST /V1/split-payment/set`
+* Ermittelt, wann die Zahlungsmethode `cashondelivery` ausgewählt ist (`quote.paymentMethod.subscribe`)
+* Lädt den Speicherkreditsaldo des Kunden über `GET /splitpayment/checkout/storecreditbalance`
+* Füllen Sie das Feld Barbetrag vorab mit der vollständigen Bestellsumme aus (berechnet von `total_segments` ohne `grand_total` und `customerbalance` - verwendet `grand_total` nie direkt, da dies auf den Barrest gesetzt werden kann)
+* Wenn der Kunde die Eingabe des Barbetrags ändert: Berechnet den erforderlichen Warenkorb-Guthaben = Bestellsumme − Bargeld; validiert; Beiträge in `POST /V1/split-payment/set`
 * Zeigt Validierungsnachrichten für: Bargeld > Bestellsumme, unzureichende Speichergutschrift, nicht angemeldet
 * Zeigt eine Erfolgsmeldung an, wenn eine gültige Aufspaltung eingegeben wird: `"The remaining $X.XX will automatically be applied from your store credit."`
-* Wird zurückgesetzt, wenn eine andere Zahlungsmethode ausgewählt wird (veröffentlicht `{storeCreditAmount: 0, cashAmount: 0}`, um die Sitzung zu löschen)
+* Wird zurückgesetzt, wenn eine andere Zahlungsmethode ausgewählt wird (sendet `{storeCreditAmount: 0, cashAmount: 0}`, um die Sitzung zu löschen)
 
 #### 22. `cashondelivery-method.js`
 
-Erweitert `Magento_OfflinePayments/js/view/payment/offline-payments`. Verwendet `payment-method-helper.js` zur Erkennung des Bargeldmethodencodes. Registriert `split-payment` Komponente in ihrer `additional`.
+Erweitert `Magento_OfflinePayments/js/view/payment/offline-payments`. Verwendet `payment-method-helper.js`, um den Bargeldmethodencode zu erkennen. Registriert `split-payment`-Komponente in ihrer `additional`-Region.
 
 #### 23. `payment-method-helper.js`
 
-Dienstprogramm gibt `getCashMethodCode()` zurück — prüft `window.checkoutConfig.paymentMethods` auf `cashondelivery`; kehrt bei Bedarf auf `checkmo` zurück.
+Dienstprogramm gibt `getCashMethodCode()` zurück — prüft `window.checkoutConfig.paymentMethods` auf `cashondelivery`; fällt bei Bedarf auf `checkmo` zurück.
 
 #### &#x200B;24. `cashondelivery.html` Vorlage
 
-Standard-CSV-Vorlage, aber enthält `<!-- ko foreach: getRegion('additional') -->` Region, damit die untergeordnete Komponente für aufgeteilte Zahlungen gerendert werden kann.
+Standard-CSV-Vorlage, aber enthält `<!-- ko foreach: getRegion('additional') -->` Region, damit die untergeordnete Komponente für die Aufspaltung der Zahlung dargestellt werden kann.
 
 #### &#x200B;25. `split-payment.html` Vorlage
 
@@ -322,7 +320,7 @@ KnockoutJS-Vorlage für die Aufspaltungszahlungsfelder:
 
 Karten:
 * `Client_SplitPayment/js/view/payment/split-payment` → Komponente
-* `Client_SplitPayment/js/view/payment/cashondelivery-method` → der COD-Überschreibung
+* `Client_SplitPayment/js/view/payment/cashondelivery-method` → die COD-Überschreibung
 * `Client_SplitPayment/js/model/payment-method-helper` → Helfers
 
 #### 27. `etc/config.xml`
@@ -341,17 +339,17 @@ Standardwerte der Systemkonfiguration:
 
 ### Wichtige Implementierungshinweise
 
-**Store-Kreditantrag muss `BalanceManagementInterface` verwenden, nicht die direkte Modellbearbeitung.** `BalanceManagementInterface::apply()` handhabt die Sitzung, die Validierung und die Neuberechnung des Warenkorbs automatisch.
+**Der Kreditantrag für einen Store muss `BalanceManagementInterface` verwenden, keine direkte Modellbearbeitung.** `BalanceManagementInterface::apply()` verarbeitet die Sitzung, die Validierung und die Neuberechnung des Warenkorbs automatisch.
 
 **`PlaceOrderPlugin`muss `aroundPlaceOrder` (nicht `beforePlaceOrder`) verwenden.** Das Store-Guthaben muss angewendet werden, während der Warenkorb noch aktiv ist, und das muss garantiert werden, bevor `$proceed()` aufgerufen wird.
 
-**Das Sitzungs-Flag-Muster für `beginBalanceApply`/`endBalanceApply` ist wichtig.** Andernfalls läuft `FixSplitPaymentGrandTotalPlugin` während der `collectTotals()` innerhalb des Saldovorgangs und setzt die Gesamtsumme auf den Rest des Bargelds, was dazu führt, dass `BalanceManagementInterface::apply()` scheitert oder den Kredit begrenzt wird.
+**Das Sitzungs-Flag-Muster für `beginBalanceApply` / `endBalanceApply` ist wichtig.** Ohne diese Angabe wird `FixSplitPaymentGrandTotalPlugin` während `collectTotals()` innerhalb des Saldovorgangs ausgeführt und setzt die Gesamtsumme auf den verbleibenden Barbetrag, wodurch `BalanceManagementInterface::apply()` fehlschlägt oder die Gutschrift begrenzt wird.
 
-**Geben Sie dem Kunden niemals interne Fehlerdetails an.** Alle `catch`, die REST-Antworten zuführen, müssen `LocalizedException('Payment could not be processed. Please try again or contact support.')`.
+**Legen Sie dem Kunden niemals interne Fehlerdetails offen.** Alle `catch` Blöcke, die REST-Antworten zuführen, müssen `LocalizedException('Payment could not be processed. Please try again or contact support.')` auslösen.
 
 **`entity_id`ist die numerische Datenbank-ID.** REST-Aufrufe aus App Builder verwenden immer `entity_id`, nicht `increment_id`.
 
-**`SplitInvoiceService`sollten Fehler erfassen und protokollieren, anstatt sie zu propagieren.** Fehlgeschlagene Rechnungserstellung sollte eine bereits platzierte Bestellung nicht stornieren - protokollieren Sie den Fehler und lassen Sie ihn vom Administrator manuell bearbeiten.
+**`SplitInvoiceService`sollte Fehler abfangen und protokollieren, anstatt sie zu propagieren.** Fehlgeschlagene Rechnungserstellung sollte eine bereits platzierte Bestellung nicht stornieren - protokollieren Sie den Fehler und lassen Sie ihn vom Administrator manuell bearbeiten.
 
 
 ### Nach dem Generieren von Dateien
