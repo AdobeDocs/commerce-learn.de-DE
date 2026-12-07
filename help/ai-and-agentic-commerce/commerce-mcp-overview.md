@@ -1,6 +1,6 @@
 ---
-title: Übersicht über Commerce MCP
-description: Erfahren Sie, wie Commerce MCP und Adobe Commerce das Einkaufen in ein Gespräch verwandeln, von der Produktentdeckung bis zum Checkout, indem sie KI mit vollständigem Katalog- und Warenkorbzugriff verwenden.
+title: MCP-Server-Übersicht
+description: Erfahren Sie, wie MCP-Server und Adobe Commerce Shopping in ein Gespräch verwandeln, von der Produktentdeckung bis zur Kasse, indem sie KI mit vollständigem Katalog- und Warenkorbzugriff verwenden.
 role: User
 level: Beginner
 doc-type: Value Video
@@ -16,16 +16,14 @@ role_v2:
 level_v2:
   - id: e8ccd51f-da0d-4e3b-939b-e30d5ebb1ea5
     internal-label: Beginner
-source-git-commit: 3d7c98821c2ea524f6eb09505431c9d98c8ab432
+source-git-commit: b6410d3ce45ad1c0bdb92c8b1272a281029b97fb
 workflow-type: tm+mt
-source-wordcount: '155'
+source-wordcount: '173'
 ht-degree: 0%
 ---
-# Übersicht über Commerce MCP
+# MCP-Server-Übersicht
 
-[!BADGE Bald verfügbar]{type=Informative tooltip="Diese Funktion wird in Kürze verfügbar sein und kann sich ändern."}
-
-Das Commerce MCP für Adobe Commerce unterstützt Entwickler beim Erstellen benutzerdefinierter agentischer Erlebnisse von der Erkennung bis zum Checkout mithilfe von Echtzeit-Commerce-Daten und -Tools. In diesem Video verwendet ein benutzerdefinierter KI-Assistent den Commerce-MCP, um Konversationen in Konversionen zu verwandeln, indem er die Kundenabsichten versteht und relevante Produktempfehlungen bereitstellt.
+Der Shopper MCP Server für Adobe Commerce hilft Entwicklern beim Erstellen benutzerdefinierter agentischer Erlebnisse von der Erkennung bis zum Checkout mithilfe von Echtzeit-Commerce-Daten und -Tools. In diesem Video verwendet ein benutzerdefinierter KI-Assistent den MCP-Server von Shopper, um Konversationen in Konversionen zu verwandeln, indem er die Absicht der Shopper versteht und relevante Produktempfehlungen bereitstellt.
 
 ## Für wen ist dieses Video bestimmt?
 
@@ -41,4 +39,8 @@ Das Commerce MCP für Adobe Commerce unterstützt Entwickler beim Erstellen benu
 * Checkout innerhalb der Konversation abgeschlossen, ohne wegzunavigieren
 * Kontextuelle Anleitungen nach dem Kauf, die speziell für das gekaufte Produkt gelten
 
->[!VIDEO](https://video.tv.adobe.com/v/3492321?captions=ger)
+>[!VIDEO](https://video.tv.adobe.com/v/3492285)
+
+## Zusätzliche Ressourcen
+
+Weitere Informationen zum MCP-Server für Erstkäufer finden Sie im Handbuch [MCP-Server für Erstkäufer](https://experienceleague.adobe.com/en/docs/commerce/shopper-mcp/overview).
