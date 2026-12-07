@@ -22,7 +22,7 @@ Ein Käufer zahlt mit Bargeld und Teil **[!UICONTROL Store Credit]**. Commerce v
 
 ## Video
 
->[!VIDEO](https://video.tv.adobe.com/v/3484087?learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3484108?captions=ger&learn=on)
 
 ## Für wen ist dieses Video bestimmt?
 
