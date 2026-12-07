@@ -16,7 +16,7 @@ ht-degree: 0%
 ---
 # Aufspaltung des Zahlungs-POC: API-Eingabeaufforderung für Experience Cloud-UI-Erweiterung
 
-Dies ist der optionale Schritt, bei dem ein Bedienfeld für aufgeteilte Zahlungsaufträge mithilfe des Musters `commerce-checkout-starter-kit` und `commerce-backend-ui-1` in die **[!UICONTROL Adobe Commerce]** Admin Shell (Experience Cloud) eingebettet wird. Das eigenständige Demo-Dashboard](./orchestrator-prompt.md) von App Builder Orchestrator deckt denselben Akzeptieren- und Ablehnungsfluss ohne Admin-Shell-Integration ab.[
+Dies ist der optionale Schritt, bei dem ein Bedienfeld für aufgeteilte Zahlungsaufträge mithilfe des Musters `commerce-checkout-starter-kit` und `commerce-backend-ui-1` in die **[!UICONTROL Adobe Commerce]** Admin Shell (Experience Cloud) eingebettet wird. Das eigenständige Demo-Dashboard[&#128279;](./orchestrator-prompt.md) von App Builder Orchestrator deckt denselben Akzeptieren- und Ablehnungsfluss ohne Admin-Shell-Integration ab.
 
 ## So verwenden Sie diese Eingabeaufforderung
 
