@@ -16,7 +16,7 @@ role_v2:
 level_v2:
   - id: e8ccd51f-da0d-4e3b-939b-e30d5ebb1ea5
     internal-label: Beginner
-source-git-commit: 3d7c98821c2ea524f6eb09505431c9d98c8ab432
+source-git-commit: d8b4bdbb7e1a3ca586498879d3dcfd51ff709cb6
 workflow-type: tm+mt
 source-wordcount: '212'
 ht-degree: 0%
@@ -40,9 +40,9 @@ Die herkömmliche Keyword-Suche stimmt genau mit den Wörtern überein - Käufer
 * Beispiele aus der Praxis für Kundeninteressen und verbesserte Suchrelevanz
 * Die wichtigsten Vorteile: bessere Relevanz, weniger Suchen ohne Ergebnis und bessere Kundenerlebnisse
 
->[!VIDEO](https://video.tv.adobe.com/v/3492312?captions=ger)
+>[!VIDEO](https://video.tv.adobe.com/v/3492286)
 
 ## Zusätzliche Ressourcen
 
-- Bereitstellungen für Adobe Commerce in Cloud, On-Premise und Adobe Commerce as a Cloud Service finden Sie unter [[!DNL Live Search] semantische Suche](https://experienceleague.adobe.com/de/docs/commerce/live-search/live-search-admin/semantic-search){target="_blank"} im _Live Search-_.
-- Informationen zu Bereitstellungen mit Adobe Commerce Optimizer finden Sie [Semantische Suche](https://experienceleague.adobe.com/de/docs/commerce/optimizer/setup/semantic-search){target="_blank"} im _Commerce Optimizer-Handbuch_.
+* Bereitstellungen für Adobe Commerce in Cloud, On-Premise und Adobe Commerce as a Cloud Service finden Sie unter [[!DNL Live Search] semantische Suche](https://experienceleague.adobe.com/en/docs/commerce/live-search/live-search-admin/semantic-search){target="_blank"} im _Live Search-Handbuch_.
+* Informationen zu Bereitstellungen mit Adobe Commerce Optimizer finden Sie unter [Semantische Suche](https://experienceleague.adobe.com/en/docs/commerce/optimizer/setup/semantic-search){target="_blank"} im _Handbuch zu Commerce Optimizer_.

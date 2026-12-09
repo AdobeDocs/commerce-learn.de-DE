@@ -31,9 +31,9 @@ topic_v2:
 subfeature_v2:
   - id: 3c398179-d35a-51ba-b317-6c5b95feef5e
     internal-label: Logs
-source-git-commit: 7d59ca483f8200ee622280aa628fd4cdf3bf233b
+source-git-commit: d8b4bdbb7e1a3ca586498879d3dcfd51ff709cb6
 workflow-type: tm+mt
-source-wordcount: '237'
+source-wordcount: '274'
 ht-degree: 0%
 ---
 # Commerce AI-Produkterkennung
@@ -59,5 +59,8 @@ Da Käufer zunehmend auf KI-Oberflächen wie ChatGPT und Gemini zurückgreifen, 
 * Kataloganreicherung zur Erzeugung von KI-optimierten Produktnamen und Beschreibungen
 * Validierung von Verbesserungen mithilfe der AI Content Visibility Checker
 
->[!VIDEO](https://video.tv.adobe.com/v/3492330?captions=ger)
+>[!VIDEO](https://video.tv.adobe.com/v/3492287)
 
+## Zusätzliche Ressourcen
+
+Weitere Informationen dazu, wie KI-Agenten den Zugriff auf Produkte sowie das Verständnis und die Abstimmung der Produkte mit den Absichten der Käufer verbessern können, finden Sie im [Handbuch zur Produkterkennung durch KI](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/guide-overview).
