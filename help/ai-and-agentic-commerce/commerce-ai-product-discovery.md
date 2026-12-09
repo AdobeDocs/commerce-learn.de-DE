@@ -59,7 +59,7 @@ Da Käufer zunehmend auf KI-Oberflächen wie ChatGPT und Gemini zurückgreifen, 
 * Kataloganreicherung zur Erzeugung von KI-optimierten Produktnamen und Beschreibungen
 * Validierung von Verbesserungen mithilfe der AI Content Visibility Checker
 
->[!VIDEO](https://video.tv.adobe.com/v/3492287)
+>[!VIDEO](https://video.tv.adobe.com/v/3492330?captions=ger)
 
 ## Zusätzliche Ressourcen
 
