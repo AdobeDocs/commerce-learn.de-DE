@@ -60,4 +60,4 @@ Dieses Video zeigt die Integration zwischen Adobe Brand Visibility und Adobe Com
 
 ## Zusätzliche Ressourcen
 
-Weitere Informationen zum Verbinden Ihres Commerce-Katalogs mit Adobe Brand Visibility finden Sie im Handbuch [Integrieren von Commerce-Katalogen mit Adobe Brand Visibility](https://experienceleague.adobe.com/en/docs/commerce/abv-integration/overview).
+Weitere Informationen zum Verbinden Ihres Commerce-Katalogs mit Adobe Brand Visibility finden Sie im Handbuch [Integrieren von Commerce-Katalogen mit Adobe Brand Visibility](https://experienceleague.adobe.com/de/docs/commerce/abv-integration/overview).

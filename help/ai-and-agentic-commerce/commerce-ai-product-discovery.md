@@ -63,4 +63,4 @@ Da Käufer zunehmend auf KI-Oberflächen wie ChatGPT und Gemini zurückgreifen, 
 
 ## Zusätzliche Ressourcen
 
-Weitere Informationen dazu, wie KI-Agenten den Zugriff auf Produkte sowie das Verständnis und die Abstimmung der Produkte mit den Absichten der Käufer verbessern können, finden Sie im [Handbuch zur Produkterkennung durch KI](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/guide-overview).
+Weitere Informationen dazu, wie KI-Agenten den Zugriff auf Produkte sowie das Verständnis und die Abstimmung der Produkte mit den Absichten der Käufer verbessern können, finden Sie im [Handbuch zur Produkterkennung durch KI](https://experienceleague.adobe.com/de/docs/commerce-admin/ai-product-discovery/guide-overview).
