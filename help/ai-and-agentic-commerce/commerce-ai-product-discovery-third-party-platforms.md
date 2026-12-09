@@ -16,9 +16,9 @@ role_v2:
 level_v2:
   - id: e8ccd51f-da0d-4e3b-939b-e30d5ebb1ea5
     internal-label: Beginner
-source-git-commit: 7d59ca483f8200ee622280aa628fd4cdf3bf233b
+source-git-commit: bd84d6fbf7f409e9e02b6e3a343d9fd7d7b7d101
 workflow-type: tm+mt
-source-wordcount: '385'
+source-wordcount: '419'
 ht-degree: 0%
 ---
 
@@ -56,4 +56,8 @@ Dieses Video zeigt die Integration zwischen Adobe Brand Visibility und Adobe Com
 * Generieren von kundenorientierten Produktnamen und Beschreibungen durch Kataloganreicherung
 * Synchronisieren von angereichertem Produktinhalt zurück mit Salesforce Commerce Cloud und Anzeigen der aktualisierten Storefront-Oberfläche
 
->[!VIDEO](https://video.tv.adobe.com/v/3509183)
+>[!VIDEO](https://video.tv.adobe.com/v/3509190?captions=ger)
+
+## Zusätzliche Ressourcen
+
+Weitere Informationen zum Verbinden Ihres Commerce-Katalogs mit Adobe Brand Visibility finden Sie im Handbuch [Integrieren von Commerce-Katalogen mit Adobe Brand Visibility](https://experienceleague.adobe.com/de/docs/commerce/abv-integration/overview).
