@@ -4,9 +4,9 @@ user-guide-description: Erfahren Sie in Videos und Tutorials mehr über Adobe Co
 breadcrumb-title: Videos und Tutorials
 auto-video-transcripts: true
 author: Russell A.
-source-git-commit: 3761e4759c611b08e7b6077cd767f667fddbb67b
+source-git-commit: c60c6c9fe2a435be26007e4903ee1d400c20ed0b
 workflow-type: tm+mt
-source-wordcount: '1153'
+source-wordcount: '1160'
 ht-degree: 2%
 ---
 
@@ -47,6 +47,7 @@ ht-degree: 2%
   + [Erstellen der ersten Instanz von Adobe Commerce Optimizer](../adobe-commerce-optimizer/create-first-instance.md)
   + [Commerce Optimizer mit einem Commerce PaaS-Backend: Übersicht](../adobe-commerce-optimizer/create-aco-using-coworker/setup-a-new-aco-instance-with-commerce-paas-as-the-backend-overview.md)
   + [Voraussetzungen für eine Commerce Optimizer-Site mit PaaS](../adobe-commerce-optimizer/create-aco-using-coworker/setup-a-new-aco-instance-with-commerce-paas-as-the-backend-prerequisites.md)
+  + [Verbindungsdetails für Commerce Optimizer mit PaaS](../adobe-commerce-optimizer/create-aco-using-coworker/setup-a-new-aco-instance-with-commerce-paas-as-the-backend-connection-details.md)
   + [Verwalten von Adobe Commerce Optimizer-Instanzen](../adobe-commerce-optimizer/managing-instances.md)
   + [Aufnehmen von Beispieldaten](../adobe-commerce-optimizer/ingest-sample-data.md)
   + [Erste Abfrage mit GraphQL](../adobe-commerce-optimizer/first-query.md)
