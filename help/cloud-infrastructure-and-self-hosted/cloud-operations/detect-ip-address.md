@@ -50,7 +50,7 @@ Erfahren Sie, wie Sie IP-Adressen für verschiedene Umgebungen in einem Adobe Co
 
 * Erfahren Sie, wie Sie die IP-Adresse für eine beliebige Umgebung in Adobe Commerce Cloud ermitteln.
 
->[!VIDEO](https://video.tv.adobe.com/v/3457493?learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3510223?captions=ger&learn=on)
 
 ## Befehl zum Abrufen der IP-Adresse
 

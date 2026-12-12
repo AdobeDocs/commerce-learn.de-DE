@@ -36,7 +36,7 @@ Erfahren Sie, welche Voraussetzungen überprüft werden müssen, bevor Sie Adobe
 
 In dieser Sitzung werden nur die Voraussetzungen überprüft. Die nächste Sitzung behandelt das Erfassen der Verbindungsdetails.
 
->[!VIDEO](https://video.tv.adobe.com/v/3509223)
+>[!VIDEO](https://video.tv.adobe.com/v/3509230?captions=ger)
 
 ## Verwandte Videos
 
