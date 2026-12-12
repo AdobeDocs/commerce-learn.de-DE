@@ -61,7 +61,7 @@ Erfahren Sie, wie Sie mit Adobe CX Enterprise Coworker die Verbindungsdetails fi
 
 In dieser Sitzung werden nur Verbindungsdetails erfasst. Halten Sie diese Werte für die Konfigurationsaufgaben später in der Reihe verfügbar.
 
->[!VIDEO](https://video.tv.adobe.com/v/3510344)
+>[!VIDEO](https://video.tv.adobe.com/v/3510351?captions=ger)
 
 ## Verwandte Videos
 
