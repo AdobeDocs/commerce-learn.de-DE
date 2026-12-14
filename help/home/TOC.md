@@ -4,9 +4,9 @@ user-guide-description: Erfahren Sie in Videos und Tutorials mehr über Adobe Co
 breadcrumb-title: Videos und Tutorials
 auto-video-transcripts: true
 author: Russell A.
-source-git-commit: c60c6c9fe2a435be26007e4903ee1d400c20ed0b
+source-git-commit: 784cb93358e13c078cb3b29ebcf723c2cc0e10d6
 workflow-type: tm+mt
-source-wordcount: '1160'
+source-wordcount: '1168'
 ht-degree: 2%
 ---
 
@@ -48,6 +48,7 @@ ht-degree: 2%
   + [Commerce Optimizer mit einem Commerce PaaS-Backend: Übersicht](../adobe-commerce-optimizer/create-aco-using-coworker/setup-a-new-aco-instance-with-commerce-paas-as-the-backend-overview.md)
   + [Voraussetzungen für eine Commerce Optimizer-Site mit PaaS](../adobe-commerce-optimizer/create-aco-using-coworker/setup-a-new-aco-instance-with-commerce-paas-as-the-backend-prerequisites.md)
   + [Verbindungsdetails für Commerce Optimizer mit PaaS](../adobe-commerce-optimizer/create-aco-using-coworker/setup-a-new-aco-instance-with-commerce-paas-as-the-backend-connection-details.md)
+  + [Installieren des Commerce Optimizer-Connectors und Überprüfen der Synchronisierung](../adobe-commerce-optimizer/create-aco-using-coworker/setup-a-new-aco-instance-with-commerce-paas-as-the-backend-commerce-connector-install-enable-integration-and-initial-sync-and-verify-the-sync.md)
   + [Verwalten von Adobe Commerce Optimizer-Instanzen](../adobe-commerce-optimizer/managing-instances.md)
   + [Aufnehmen von Beispieldaten](../adobe-commerce-optimizer/ingest-sample-data.md)
   + [Erste Abfrage mit GraphQL](../adobe-commerce-optimizer/first-query.md)
@@ -180,7 +181,7 @@ ht-degree: 2%
       + [Preisnachlässe bei Angebotspositionen](../cloud-infrastructure-and-self-hosted/b2b/quotes/quote-line-item-discount.md)
       + [Notizen zu Angebotspositionen](../cloud-infrastructure-and-self-hosted/b2b/quotes/quote-line-item-notes.md)
   + Anwendungsentwicklung und Upgrades {#application-development-and-upgrades}
-    + [Best Practices für das Ändern von Datenbanktabellen](https://experienceleague.adobe.com/docs/commerce-operations/implementation-playbook/best-practices/development/modifying-core-and-third-party-tables.html?lang=de)
+    + [Best Practices für das Ändern von Datenbanktabellen](https://experienceleague.adobe.com/docs/commerce-operations/implementation-playbook/best-practices/development/modifying-core-and-third-party-tables.html)
     + [Erstellen eines Moduls](../cloud-infrastructure-and-self-hosted/application-development-and-upgrades/create-module.md)
     + [Produktattribut hinzufügen](../cloud-infrastructure-and-self-hosted/application-development-and-upgrades/add-product-attribute.md)
     + [Beispiel für eine Injektion von Abhängigkeiten](../cloud-infrastructure-and-self-hosted/application-development-and-upgrades/dependency-injection.md)
@@ -281,7 +282,7 @@ ht-degree: 2%
 
 + Erweiterbarkeit {#extensibility}
   + Commerce-Entwickleragent {#commerce-developer-agent}
-    + [Lernpfad für Entwickleragenten](https://experienceleague.adobe.com/de/docs/commerce-learn/ai-and-agentic-commerce/commerce-developer-agent/adobe-commerce-developer-agent-overview-technical-video)
+    + [Lernpfad für Entwickleragenten](https://experienceleague.adobe.com/en/docs/commerce-learn/ai-and-agentic-commerce/commerce-developer-agent/adobe-commerce-developer-agent-overview-technical-video)
 
 + Storefront-Entwicklung {#storefront-development}
   + Commerce-Storefront auf Edge Delivery Services {#edge-delivery-services}
@@ -316,7 +317,7 @@ ht-degree: 2%
     + [PWA Docker-Entwicklung](../pwa/pwa-docker-development.md)
     + [Einrichten von Venia für die Entwicklung](../pwa/set-up-venia-for-dev.md)
 
-+ [KI und agentischer Handel](https://experienceleague.adobe.com/de/docs/commerce-learn/ai-and-agentic-commerce/commerce-mcp/commerce-mcp-overview)
++ [KI und agentischer Handel](https://experienceleague.adobe.com/en/docs/commerce-learn/ai-and-agentic-commerce/commerce-mcp/commerce-mcp-overview)
 
 + Überwachung, Analysen und Support {#monitoring-analytics-support}
   + Beobachtbarkeit {#observability}
@@ -337,4 +338,4 @@ ht-degree: 2%
     + [Support-Tickets suchen, überprüfen, kommentieren und eskalieren](../monitoring-analytics-support/help-and-support/search-track-comment-escalate-support-ticket.md)
     + [Support-Ticket-Beobachter und -Status verwalten](../monitoring-analytics-support/help-and-support/add-remove-watchers-close-reopen-support-ticket.md)
 
-+ [Webinare und Veranstaltungen](https://experienceleague.adobe.com/de/docs/commerce-learn/webinars-and-events/business-growth/ai-innovation)
++ [Webinare und Veranstaltungen](https://experienceleague.adobe.com/en/docs/commerce-learn/webinars-and-events/business-growth/ai-innovation)
