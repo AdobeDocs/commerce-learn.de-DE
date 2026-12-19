@@ -65,4 +65,4 @@ Halten Sie API-Anmeldeinformationen, insbesondere das Client-Geheimnis, geheim. 
 
 Wenn der Connector installiert und die Katalogsynchronisierung überprüft wurde, kehren Sie für den nächsten Schritt in der Implementierung zu Coworker zurück.
 
->[!VIDEO](https://video.tv.adobe.com/v/3510539?learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3510546?captions=ger&learn=on)
