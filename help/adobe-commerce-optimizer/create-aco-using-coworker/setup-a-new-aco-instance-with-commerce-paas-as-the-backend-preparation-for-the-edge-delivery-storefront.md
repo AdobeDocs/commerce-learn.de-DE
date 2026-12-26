@@ -47,4 +47,4 @@ Im Beispiel wird `default` als Quellgebietsschema verwendet. Ihr Katalog kann ei
 
 Halten Sie Instanz-ID, GraphQL-Endpunkt, Katalogansichts-ID und Quellgebietsschema verfügbar. In der nächsten Sitzung wird Adobe Site Creator verwendet, um die Edge Delivery Services-Storefront zu erstellen.
 
->[!VIDEO](https://video.tv.adobe.com/v/3510586?learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3510593?captions=ger&learn=on)
